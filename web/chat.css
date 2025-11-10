@@ -1,0 +1,210 @@
+/* EcoFarm Advisor Chat – Improved Accessible UI */
+:root {
+	--bg:#0b6ef6;
+	--bg-accent:#3aa86d;
+	--fg:#ffffff;
+	--bubble:#f1f5f9;
+	--bubble-user:#dff5e8;
+	--bubble-diag:#fff9e6;
+	--border:#d0d7e2;
+	--border-strong:#3aa86d;
+	--text:#1f2937;
+	--danger:#dc2626;
+	--focus-ring:#2563eb;
+	--transition:150ms ease;
+	color-scheme:light;
+}
+* { box-sizing:border-box; }
+body {
+	margin:0;
+	font-family: system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+	background:#f4f7fb;
+	color:var(--text);
+	line-height:1.4;
+}
+
+.app {
+	max-width:860px;
+	margin:0 auto;
+	min-height:100vh;
+	display:flex;
+	flex-direction:column;
+	position:relative;
+}
+
+header {
+	background:linear-gradient(120deg,var(--bg),var(--bg-accent));
+	color:#fff;
+	padding:.9rem clamp(.9rem,2vw,1.7rem);
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	text-align:center;
+	gap:.4rem;
+	position:sticky;
+	top:0;
+	z-index:20;
+	box-shadow:0 4px 16px rgba(2,6,23,.15);
+}
+header h1 {
+	margin:0;
+	font-size:1.35rem;
+	font-weight:700;
+	letter-spacing:.4px;
+}
+/* Removed span badge from header; style no longer needed */
+/* Hide the legacy back-to-form link now that only chat is used */
+header .back { display:none !important; }
+
+#chat {
+	flex:1;
+	padding:1.1rem clamp(.6rem,2vw,1.4rem) 1.4rem;
+	display:flex;
+	flex-direction:column;
+	gap:.75rem;
+	overflow-y:auto;
+	scroll-behavior:smooth;
+}
+#chat::-webkit-scrollbar { width:10px; }
+#chat::-webkit-scrollbar-track { background:#e2e8f0; border-radius:5px; }
+#chat::-webkit-scrollbar-thumb { background:#94a3b8; border-radius:5px; }
+#chat::-webkit-scrollbar-thumb:hover { background:#64748b; }
+
+.msg {
+	max-width:75%;
+	padding:.7rem .9rem .75rem;
+	border-radius:14px;
+	box-shadow:0 2px 6px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.06);
+	position:relative;
+	font-size:.92rem;
+	background:var(--bubble);
+	border:1px solid var(--border);
+	animation:fadeIn .3s ease;
+	white-space:pre-line;
+}
+.msg.bot { align-self:flex-start; }
+.msg.user {
+	align-self:flex-end;
+	background:var(--bubble-user);
+	border:1px solid var(--border-strong);
+}
+.msg.diag {
+	background:var(--bubble-diag);
+	border:1px solid #f3c766;
+}
+.msg.error {
+	background:#ffecec;
+	border:1px solid var(--danger);
+	color:#991b1b;
+}
+
+.msg.diag .card {
+	display:flex;
+	flex-direction:column;
+	gap:.6rem;
+}
+.msg.diag .card h2 {
+	margin:0;
+	font-size:1rem;
+	font-weight:700;
+	display:flex;
+	align-items:center;
+	gap:.5rem;
+}
+.msg.diag .section-title {
+	font-weight:600;
+	margin-top:.2rem;
+}
+.msg.diag .kv {
+	display:grid;
+	grid-template-columns: 180px 1fr;
+	gap:.35rem .75rem;
+	align-items:start;
+}
+.msg.diag .kv .label {
+	color:#334155;
+	font-weight:600;
+}
+.msg.diag .kv .value { color:#0f172a; }
+.msg.diag ul { margin:.25rem 0 .1rem; padding-left:1.1rem; }
+.msg.diag .footer { margin-top:.3rem; opacity:.9; }
+
+.msg.diag h2 {
+	margin:.15rem 0 .4rem;
+	font-size:1rem;
+	font-weight:600;
+}
+.msg ul { margin:.35rem 0 .2rem; padding-left:1.1rem; }
+.msg ul li { margin:.25rem 0; }
+
+@keyframes fadeIn { from {opacity:0; transform:translateY(4px);} to {opacity:1; transform:translateY(0);} }
+
+#answer-form {
+	display:flex;
+	gap:.7rem;
+	padding:.85rem clamp(.65rem,2vw,1.25rem);
+	background:#ffffffcc;
+		-webkit-backdrop-filter:saturate(180%) blur(12px);
+		backdrop-filter:saturate(180%) blur(12px);
+	border-top:1px solid #e2e8f0;
+	position:sticky;
+	bottom:0;
+}
+#answer-input {
+	flex:1;
+	padding:.7rem .8rem;
+	border:1px solid #cbd5e1;
+	background:#fff;
+	border-radius:10px;
+	font-size:.95rem;
+	transition:var(--transition);
+}
+#answer-input:focus {
+	outline:2px solid var(--focus-ring);
+	outline-offset:1px;
+	border-color:var(--focus-ring);
+}
+button {
+	background:var(--bg);
+	color:var(--fg);
+	border:none;
+	padding:.7rem 1.1rem;
+	border-radius:10px;
+	font-weight:600;
+	font-size:.9rem;
+	letter-spacing:.4px;
+	cursor:pointer;
+	display:flex;
+	align-items:center;
+	gap:.4rem;
+	box-shadow:0 2px 4px rgba(0,0,0,.15);
+	transition:var(--transition);
+}
+button:hover { background:#0757c7; }
+button:active { transform:translateY(1px); }
+button:focus { outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+/* Helper badges in diagnostic blocks */
+.badge {
+	display:inline-block;
+	background:var(--bg-accent);
+	color:#fff;
+	padding:.15rem .45rem;
+	font-size:.65rem;
+	font-weight:600;
+	border-radius:.4rem;
+	letter-spacing:.5px;
+	margin-left:.4rem;
+}
+
+/* Mobile adjustments */
+@media (max-width:680px) {
+	.msg { max-width:100%; }
+	header { flex-direction:column; align-items:flex-start; }
+	#answer-form { padding:.75rem .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { animation-duration:1ms !important; animation-iteration-count:1 !important; transition:none !important; }
+}

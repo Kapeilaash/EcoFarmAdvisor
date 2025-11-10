@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoFarm Advisor Chat</title>
+  <link rel="stylesheet" href="/chat.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>EcoFarm Advisor</h1>
+      <a href="/" class="back">← Back to Form</a>
+    </header>
+    <main id="chat" aria-live="polite"></main>
+    <form id="answer-form" autocomplete="off">
+      <input id="answer-input" name="answer" placeholder="Type answer or 'skip'..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script src="/chat.js"></script>
+</body>
+</html>

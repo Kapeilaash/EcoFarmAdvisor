@@ -1,0 +1,23 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run EcoFarm web server",
+			"type": "shell",
+			"command": "\".venv\\\\Scripts\\\\python.exe\" -m uvicorn server:app --host 127.0.0.1 --port 8000 --reload",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Reload UVicorn server",
+			"type": "shell",
+			"command": "\".venv\\\\Scripts\\\\python.exe\" -m uvicorn server:app --host 127.0.0.1 --port 8000 --reload",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
