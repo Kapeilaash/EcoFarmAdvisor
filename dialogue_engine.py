@@ -15,6 +15,7 @@ if not hasattr(collections, "Mapping"):
     collections.Mapping = collections.abc.Mapping
 
 from ecofarm_advisor import EcoFarmEngine, Symptom, Crop, combine_cfs
+from llm_gemini import clean_input as llm_clean_input, explain_diagnosis_narrative
 
 SessionState = Dict[str, Any]
 _SESSIONS: Dict[str, SessionState] = {}
@@ -120,9 +121,20 @@ def answer(session_id: str, value: str) -> Dict[str, Any]:
     attempts = state.setdefault("attempts", {})
     attempts[key] = attempts.get(key, 0)
 
-    normalized = value.strip().lower()
+    raw_value = value
+    normalized = raw_value.strip().lower()
     if normalized in skip_synonyms:
         normalized = "skip"
+
+    # LLM preprocessor: attempt to clean/normalize the user's answer first
+    if normalized != "skip":
+        try:
+            normalized_llm = llm_clean_input(pending_q["prompt"], raw_value, choices)
+            if normalized_llm:
+                normalized = normalized_llm.strip().lower()
+        except Exception:
+            # Fail safely; keep previous normalized value
+            pass
 
     if normalized != "skip" and choices:
         from difflib import get_close_matches
@@ -283,7 +295,7 @@ def _final_payload(state: SessionState, combined: Dict[str, float]) -> Dict[str,
     # Filter header and blank lines
     recommendations = [l.strip() for l in rec_text if l.strip() and not l.startswith("Recommendations")]
 
-    return {
+    payload = {
         "session_id": state.get("session_id"),
         "completed": True,
         "diagnoses": [{"name": n, "cf": cf} for n, cf in sorted_diags],
@@ -302,3 +314,12 @@ def _final_payload(state: SessionState, combined: Dict[str, float]) -> Dict[str,
             for n, cf in sorted_diags[1:5]
         ],
     }
+
+    # LLM postprocessor: generate a human-friendly narrative
+    try:
+        payload["narrative"] = explain_diagnosis_narrative(payload)
+    except Exception:
+        # If LLM fails, narrative is omitted; client can still use structured fields
+        pass
+
+    return payload

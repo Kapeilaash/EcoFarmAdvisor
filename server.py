@@ -42,6 +42,25 @@ app.add_middleware(
 )
 
 
+def _health_llm_impl():
+    # Returns whether Gemini is available (valid key and SDK)
+    try:
+        from llm_gemini import has_gemini  # local import to avoid import cycle at startup
+        return {"gemini": bool(has_gemini())}
+    except Exception:
+        return {"gemini": False}
+
+
+@app.get("/health/llm")
+def health_llm():
+    return _health_llm_impl()
+
+
+@app.get("/api/health/llm")
+def health_llm_api():
+    return _health_llm_impl()
+
+
 @app.post("/diagnose", response_model=DiagnoseResponse)
 def api_diagnose(payload: DiagnoseRequest):
     try:

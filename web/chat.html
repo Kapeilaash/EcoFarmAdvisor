@@ -12,7 +12,10 @@
       <h1>EcoFarm Advisor</h1>
       <a href="/" class="back">← Back to Form</a>
     </header>
-    <main id="chat" aria-live="polite"></main>
+    <main id="chat" aria-live="polite">
+      <!-- Sentinel MUST be inside the scrollable container so scrollIntoView scrolls the inner pane -->
+      <div id="chat-end" aria-hidden="true"></div>
+    </main>
     <form id="answer-form" autocomplete="off">
       <input id="answer-input" name="answer" placeholder="Type answer or 'skip'..." required />
       <button type="submit">Send</button>
